@@ -12,21 +12,23 @@ env:
 phases:
   pre_build:
     commands:
-      - ECR_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY
+      - echo Logging in to Amazon ECR
       - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
+      - ECR_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/$ECR_REPOSITORY
 
   build:
     commands:
+      - echo Building Docker image
       - docker build -t $ECR_REPOSITORY:$IMAGE_TAG .
       - docker tag $ECR_REPOSITORY:$IMAGE_TAG $ECR_URI:$IMAGE_TAG
 
   post_build:
-  commands:
-    - docker push $ECR_URI:$IMAGE_TAG
-
-    - printf '[{"name":"abc-bank-website","imageUri":"%s"}]' "$ECR_URI:$IMAGE_TAG" > imagedefinitions.json
-
-    - cat imagedefinitions.json
+    commands:
+      - echo Pushing image to ECR
+      - docker push $ECR_URI:$IMAGE_TAG
+      - echo Creating imagedefinitions.json
+      - printf '[{"name":"%s","imageUri":"%s"}]' "$CONTAINER_NAME" "$ECR_URI:$IMAGE_TAG" > imagedefinitions.json
+      - cat imagedefinitions.json
 
 artifacts:
   files:
