@@ -7,7 +7,7 @@ env:
     AWS_ACCOUNT_ID: "600178452499"
     ECR_REPOSITORY: abc-bank-website-repo
     IMAGE_TAG: latest
-    CONTAINER_NAME: abc-bank-website-container
+    CONTAINER_NAME: website-container
 
 phases:
   pre_build:
