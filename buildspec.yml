@@ -4,7 +4,7 @@ version: 0.2
 env:
   variables:
     AWS_DEFAULT_REGION: "ap-south-1"
-    ECR_REPOSITORY: "bc-bank-website-repo"
+    ECR_REPOSITORY: "abc-bank-website-repo"
     CONTAINER_NAME: "website"
 
 phases:
