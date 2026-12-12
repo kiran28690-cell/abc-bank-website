@@ -21,10 +21,12 @@ phases:
       - docker tag $ECR_REPOSITORY:$IMAGE_TAG $ECR_URI:$IMAGE_TAG
 
   post_build:
-    commands:
-      - docker push $ECR_URI:$IMAGE_TAG
-      - printf '[{"name":"%s","imageUri":"%s"}]' "$CONTAINER_NAME" "$ECR_URI:$IMAGE_TAG" > imagedefinitions.json
-      - cat imagedefinitions.json
+  commands:
+    - docker push $ECR_URI:$IMAGE_TAG
+
+    - printf '[{"name":"abc-bank-website","imageUri":"%s"}]' "$ECR_URI:$IMAGE_TAG" > imagedefinitions.json
+
+    - cat imagedefinitions.json
 
 artifacts:
   files:
