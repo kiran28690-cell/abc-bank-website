@@ -4,8 +4,8 @@ version: 0.2
 env:
   variables:
     AWS_DEFAULT_REGION: "ap-south-1"
-    ECR_REPOSITORY: "abc-bank-app"
-    CONTAINER_NAME: "bank-website"
+    ECR_REPOSITORY: "bc-bank-website-repo"
+    CONTAINER_NAME: "website-container"
 
 phases:
   pre_build:
